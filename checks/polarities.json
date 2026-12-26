@@ -1,0 +1,72 @@
+{
+  "checked": [
+    {
+      "q": 2,
+      "order_after": 6,
+      "edges_after": 7,
+      "deletions": 3
+    },
+    {
+      "q": 3,
+      "order_after": 12,
+      "edges_after": 21,
+      "deletions": 4
+    },
+    {
+      "q": 4,
+      "order_after": 20,
+      "edges_after": 46,
+      "deletions": 5
+    },
+    {
+      "q": 5,
+      "order_after": 30,
+      "edges_after": 85,
+      "deletions": 6
+    },
+    {
+      "q": 7,
+      "order_after": 56,
+      "edges_after": 217,
+      "deletions": 8
+    },
+    {
+      "q": 8,
+      "order_after": 72,
+      "edges_after": 316,
+      "deletions": 9
+    },
+    {
+      "q": 9,
+      "order_after": 90,
+      "edges_after": 441,
+      "deletions": 10
+    },
+    {
+      "q": 11,
+      "order_after": 132,
+      "edges_after": 781,
+      "deletions": 12
+    },
+    {
+      "q": 13,
+      "order_after": 182,
+      "edges_after": 1261,
+      "deletions": 14
+    },
+    {
+      "q": 17,
+      "order_after": 306,
+      "edges_after": 2737,
+      "deletions": 18
+    },
+    {
+      "q": 19,
+      "order_after": 380,
+      "edges_after": 3781,
+      "deletions": 20
+    }
+  ],
+  "total_deletions": 109,
+  "result": "PASS"
+}

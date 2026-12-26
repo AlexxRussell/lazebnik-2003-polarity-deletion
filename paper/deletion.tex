@@ -1,0 +1,377 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Deleting an absolute point from an orthogonal polarity graph},pdfauthor={Alexander J. D. Russell}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\NN}{\mathcal{N}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\J}{\mathcal{J}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\Pp}{\mathcal{P}}
+\newcommand{\Z}{\mathcal{Z}}
+\newcommand{\Oc}{\mathcal{O}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries Deleting an absolute point from an\\ orthogonal polarity graph}
+\author{Alexander J. D. Russell\\[-2pt]\small\href{https://orcid.org/0009-0005-1759-4460}{ORCID 0009-0005-1759-4460}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every integer $q\ge2$ we prove that a graph of order $q^2+q$ without a four-cycle has at most $q(q+1)^2/2-q$ edges. Equality holds whenever a plane of order $q$ admits an orthogonal polarity. This answers a question of Lazebnik, whose even case was proved by Firke, Kosek, Nash and Williford. The main step is an extension criterion. In a putative counterexample with one edge to spare, we find $q$ vertices whose open neighbourhoods are pairwise disjoint. One more vertex then contradicts the extremal bound at projective-plane order.
+\end{abstract}
+
+\section{The deletion question}
+
+All graphs are simple and undirected. Write $\ex(n,C_4)$ for the largest number of edges in an $n$-vertex graph containing no four-cycle as a subgraph. Put $Q=q+1$ and $m=qQ$. In the graph of an orthogonal polarity of a plane of order $q$, the $Q$ absolute points have degree $q$ and the other $q^2$ points have degree $Q$. Distinct vertices have at most one common neighbour, since distinct lines meet in one point. In 2003 Lazebnik asked whether deleting a vertex of degree $q$ leaves an extremal graph. Firke, Kosek, Nash and Williford \cite{fknw} proved the even case and posed the general upper bound. Chen, Zhang and Zhang \cite[Problem 7.1]{czz} recorded the odd case as open.
+
+\begin{theorem}\label{main}
+For every integer $q\ge2$,
+\[
+  \ex(q^2+q,C_4)\le \tfrac12 q(q+1)^2-q .
+\]
+Deleting any absolute point from an orthogonal polarity graph of order $q^2+q+1$ attains this bound. In particular, equality holds for every prime power $q$.
+\end{theorem}
+
+For comparison, the general estimate of Yang and Yu \cite[Theorem 1.1]{yy}, at $n=q^2-q+1+(2q-1)$, gives the right side above plus $2q^{31/16}$ for sufficiently large $q$. Sun \cite{sun} proves stability and supersaturation results at $q^2+q$ for even $q$. We use the same elementary two-path and commutator identities, with no assumption on parity. Schubr \cite{schubr} also uses a commutator to treat four exceptional orders at $q^2+q+1$. Howe, Huffman, Kohlmeyer and Kruer \cite{hhkk} obtain an open packing, a set of vertices with pairwise disjoint open neighbourhoods, in a different problem at $q^2+q+2$ vertices.
+
+Our starting point is the projective-plane-order bound
+\begin{equation}\label{plane}
+  \ex(m+1,C_4)\le \tfrac12 qQ^2
+\end{equation}
+of F\"uredi \cite{fur} and its all-orders form in Qiao, Lu and Ying \cite{qly}. We will put back a vertex. First we show that, in a graph with one edge above the proposed bound, every vertex has degree at most $Q$. A vertex of degree $Q$ with a unique lower-degree neighbour identifies a candidate for the new vertex's neighbourhood. We show that all these candidates together form an open packing. The main work is to prove there are at least $q$ of them. To do so, we compare two ways of covering the vertices that have no common neighbour with a given candidate.
+
+\section{Signed deficits and the degree bound}
+
+Suppose the bound fails. Delete edges until
+\begin{equation}\label{target}
+  2e=mQ-S,\qquad S=2q-2 .
+\end{equation}
+The result is a graph $G$ on $m$ vertices, still without a four-cycle. Write $N(v)$ for the open neighbourhood of $v$, $d(v)=|N(v)|$, $d_D(v)=|N(v)\cap D|$ and $s_v=Q-d(v)$. Thus $\sum_v s_v=S$. Two distinct vertices \emph{miss} each other if their neighbourhoods are disjoint, regardless of adjacency. Write $\M(v)$ for the set of vertices missed by $v$ and $t_v=|\M(v)|$. If $A$ is the adjacency matrix and $J$ the all-ones matrix, put
+\[
+ B=qI+J-A^2 .
+\]
+The diagonal of $B$ is $s$, and its off-diagonal entries indicate misses, since distinct vertices have at most one common neighbour. Taking row sums and commuting with $A$ gives
+\begin{equation}\label{comm}
+ t_v=q s_v+(As)_v-1,\qquad (AB-BA)_{vw}=s_w-s_v .
+\end{equation}
+Indeed, $A\ind=Q\ind-s$ and $A$ commutes with its square. Also, $N(v)$ induces a matching and isolated vertices. Thus if $d(v)$ is odd, some neighbour of $v$ misses $v$.
+
+\begin{lemma}\label{degree}
+Every vertex has degree at most $Q$. Moreover $q$ is odd.
+\end{lemma}
+\begin{proof}
+We begin with the count outside a neighbourhood from \cite[Lemma 1]{fknw}, using an integer tangent bound. Fix $y$ of degree $d$ and let $c_v=|N(v)\setminus N(y)|$. For $v\ne y$ we have $c_v\ge d(v)-1$. Counting ordered pairs of distinct points outside $N(y)$, and using $(c_v-q)(c_v-q+1)\ge0$, gives
+\[
+ (m-d)(m-d-1)\ge\sum_{v\ne y}c_v(c_v-1)
+ \ge(q-1)\bigl(2(2e-d-m+1)-q(m-1)\bigr).
+\]
+For $d=q+3+b$ with $0\le b\le q^2-4$, the last expression exceeds the first by
+$q^2+5q-12+b(2q^2-2q-5-b)$. This is positive since $b=0$ when $q=2$, and $2q^2-2q-5-b\ge q^2-2q-1>0$ for $q\ge3$. Thus all negative deficits equal $-1$.
+
+Partition the vertices into $\Pp,\Z,U$ according as $s_v$ is positive, zero or negative, with sizes $p,z,u$. Put $W=\Z\cup U$, $w=|W|$. We have $p\le S+u$. When $q=2$, summing \eqref{comm} gives $\sum_v t_v=4-\sum_v s_v^2$, so $u\le1$ since $\sum_v s_v^2\ge S+2u$.
+For $q\ge3$, we have $w\ge(m-S)/2\ge m/3$. Counting ordered pairs in $W$ gives
+\[
+ \sum_v d_W(v)=Qw+u,\qquad
+ \sum_v d_W(v)^2\le qw+w^2+u.
+\]
+If $u>0$, Cauchy's inequality therefore yields
+\[
+ 0\le Qp-m-2Qu+(m-u)u/w
+   < Q(q-2)-(q-2)u .
+\]
+Here we used $Q^2-m=Q$, $p\le S+u$ and $(m-u)/w<3$. Hence $u\le q$.
+
+Suppose $u>0$ and put $\epsilon=1$ for odd $q$, $\epsilon=0$ otherwise. For $y\in U$ and $x\in\Z$, \eqref{comm} gives
+$t_x\ge(AB)_{yx}\ge1-A_{yx}$, since only the diagonal entry at $y$ can contribute negatively in $(BA)_{yx}$. Hence $\sum_{\Z}t_x\ge z-f$, where $f=0$ for even $q$ by parity. For odd $q$ take $f=d_{\Z}(y)$ if $U=\{y\}$, and $f=1$ if $u\ge2$ since two high vertices have at most one common neighbour.
+
+The total contribution of $\Pp$ to $\sum_{v\in W}(As)_v$ is at most $q(S+u)$. Each $v\in U$ needs at least $q+1+\epsilon+d_U(v)$ from $\Pp$, by \eqref{comm} and parity. Together the vertices of $\Z$ need at least $2z-f+\sum_{v\in U}d_{\Z}(v)$. As $z\ge m-S-2u$, this gives
+\[
+ \sum_{v\in U}d_W(v)\le(3-\epsilon)u-4+f .
+\]
+For $u=1$ the left side is $d_{\Z}(y)$ and the right side is smaller. For $2\le u\le q$ count edges between $U$ and $\Pp$ to obtain
+\[
+ (q-1+\epsilon)u+4-f\le e(U,\Pp)
+ \le p+\binom u2\le 2q-2+\tfrac12 u(u+1).
+\]
+The middle inequality follows by charging each incidence after the first at a vertex in $\Pp$ to a different pair of its neighbours in $U$. The difference between the outside bounds is concave in $u$. At $2$ it is positive. At $q$ it is $(q^2-5q+10)/2$ for odd $q$ and $(q^2-7q+12)/2$ for even $q\ge4$. The only possible equality is $q=u=4$. Then $p=S+u$, so all positive deficits are one, giving $e(U,\Pp)\ge(q+1)u=20$ against the upper bound $16$.
+
+This proves $U=\varnothing$. For even $q$ the vertices of $\Z$ still require $2z\le qS$, contradicting $2z\ge 2(m-S)=qS+4$.
+\end{proof}
+
+\section{Private neighbours}
+
+From here on, vertices of $\Z$ are called full and those of $\Pp$ low. For any vertex $v$ put
+\[
+ X_v=N(v)\cap\Z,\quad Y_v=N(v)\cap\Pp,\quad n_v=|Y_v|,\quad
+ R_v=\M(v)\cap\Z,\quad r_v=|R_v|.
+\]
+Every full vertex sees at least one low vertex, by \eqref{comm}. Thus $|X_v|\le q$ for every $v$. For $i\in\Pp$ put
+\[
+ u_i=s_i-1,\quad \ell_i=n_i,\quad b_i=u_i+\ell_i,\quad
+ a_i=\sum_{j\in Y_i}s_j,\quad \alpha=\sum_{i\in\Pp}u_i .
+\]
+In particular $|X_i|=q-b_i$ and $p=2q-2-\alpha$. For full $x,y$ and low $i$, the commutator in \eqref{comm} says
+\begin{align}
+ |N(y)\cap\M(x)|&=|N(x)\cap\M(y)|, \label{ff}\\
+ \sum_{v\in N(x)}B_{vi}&=s_i+|\M(x)\cap N(i)|. \label{fl}
+\end{align}
+In particular, for $i\in Y_x$ the set $R_i$ is covered by the sets $X_j$ for $j\in\M(x)$. Indeed, at any $y\in R_i$ the right side of \eqref{ff} counts $i$.
+
+Chen and Zhong \cite[Lemma 11 and Appendix D]{cz} obtain this cover in a Ramsey problem. At order $q^2+q$ with $q\ge4$ they also exclude a book of $q^2-q-1$ triangles in the complement, forcing minimum degree at least $q$. See also Hamilton \cite[Part I]{ham} for vertex adjunction in this setting. We must allow larger deficits, so we count low vertices with their weights.
+
+Call $x\in\Z$ \emph{good} if $t_x=0$ and \emph{private at $i$} if $Y_x=\{i\}$. Let $\C$ be the set of low vertices having a private neighbour, and $\T=\{i\in\C:u_i=0\}$. Write $c=|\C|$ and $t=|\T|$. By \eqref{comm} every good vertex is private at a member of $\T$, and every such private vertex is good.
+
+\begin{lemma}\label{good}
+For any full $x$ the number $g_x$ of its good neighbours satisfies
+\begin{equation}\label{gx}
+ g_x=4-2n_x+\sum_{i\in Y_x}a_i+\sum_{j\in\M(x)\cap\Pp}s_j
+     +\sum_{y\in X_x}\max(t_y-1,0) \le t .
+\end{equation}
+If $g_x>0$, then $R_x=\varnothing$.
+\end{lemma}
+\begin{proof}
+Sum $(As)_v$ over $v\in N(x)$. Since $A^2=qI+J-B$, the result is $S-\sum_{j\in\M(x)\cap\Pp}s_j$. On the other hand the low neighbours give the first sum in \eqref{gx}, and each full neighbour $y$ gives $1+t_y=2+\max(t_y-1,0)-\ind_{\{t_y=0\}}$. This proves the identity. Two different good neighbours of $x$ cannot be private at the same low vertex, proving the inequality. If $x$ has a good neighbour, \eqref{ff} applied to that neighbour and any full vertex proves the last assertion.
+\end{proof}
+
+For each low $i$ we shall use both the exact count and the weighted lower bound
+\begin{align}
+ r_i&=q s_i-p+\sum_{j\in Y_i}b_j+\sum_{z\in X_i}(n_z-1), \label{raw}\\
+ r_i&\ge q u_i+2+\sum_{z\in X_i}(t_z-s_i). \label{weighted}
+\end{align}
+In fact $p-1$ other low vertices are available. Exactly $\sum_{v\in N(i)}(n_v-1)$ of them have a common neighbour with $i$, each counted once. Subtract the remaining low misses from $t_i$ to obtain \eqref{raw}. For $z\in X_i$ one has
+\[
+ n_z-1=1+t_z-s_i-\sum_{k\in Y_z\setminus\{i\}}u_k .
+\]
+The last sums together are at most $\alpha-u_i$, again by uniqueness of a common neighbour. Since $b_j\ge1$ for $j\in Y_i$, substitution gives \eqref{weighted}.
+
+\begin{lemma}\label{pencil}
+The neighbourhoods of distinct members of $\C$ are pairwise disjoint. For each $i\in\C$ choose one private neighbour $x_i$ and put $J_i=\M(x_i)$. The sets $J_i$ are pairwise disjoint subsets of $\Pp$ with $|J_i|=u_i$. Their union is disjoint from $\bigcup_{k\in\C}Y_k$.
+\end{lemma}
+\begin{proof}
+By \eqref{gx}, $g_{x_i}\ge2$, so $J_i\subseteq\Pp$, and its size follows from \eqref{comm}. For $k\ne i$ in $\C$, the cover of $R_i$ by $X_j$, $j\in J_i$, gives $|N(x_k)\cap R_i|\le u_i$ since every $j$ is low. But \eqref{fl} gives
+\[
+ B_{ki}+|N(x_k)\cap R_i|=s_i+|J_k\cap N(i)|.
+\]
+Thus $B_{ki}=1$, $J_k\cap N(i)=\varnothing$ and $|N(x_k)\cap R_i|=u_i$. Equality requires $x_k$ to have a common neighbour with every $j\in J_i$, so $J_k\cap J_i=\varnothing$. Finally $J_i\cap N(i)=\varnothing$ since $x_i$ is adjacent to $i$.
+\end{proof}
+
+For $i\in\T$ the empty cover gives $r_i=0$, and $d(i)=q$ is odd. Some neighbour of $i$ misses it, so $\ell_i\ge1$. Consequently $b_i\ge1$ throughout $\C$.
+
+\section{Two covers of the same set}
+
+Whenever two sets of centres $D,D'$ cover the same subset $R$ of full vertices by their neighbourhoods, one has
+\begin{equation}\label{twocovers}
+ |R|\le q|D\cap D'|+|D\setminus D'|\,|D'\setminus D|.
+\end{equation}
+Indeed common centres cover at most $q$ points each. Every other point belongs to the intersection of two distinct neighbourhoods, contributing at most one per pair.
+
+\begin{lemma}\label{prop}
+If $i\in\C$ then $J_i\subseteq\M(y)$ for every $y\in X_i$. Moreover
+\begin{equation}\label{keep}
+ q(u_i-1)+2+b_i+(t_y-u_i)\le r_i\le q u_i-\sum_{j\in J_i}b_j .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The upper bound is the cover at $x_i$. In \eqref{weighted} each summand is at least $-1$ since $t_z\ge u_i$. Retaining the excess $a=t_y-u_i$ at $y$ gives the lower bound. In particular $u_i+a\le q-2$.
+Put $d=|J_i\setminus\M(y)|$. Apply \eqref{twocovers} to $J_i,\M(y)$ to obtain
+\[
+ q(u_i-1)+2+b_i+a\le r_i\le q(u_i-d)+d(d+a).
+\]
+For $d\ge1$ this requires $1+b_i\le(d-1)(d+a+1-q)$, impossible as $d\le u_i$.
+\end{proof}
+
+We shall prove $c\ge q$. Henceforth assume $c<q$ and set $h=q-c\ge1$, $\Oc=\Pp\setminus\C$. We call a full vertex uncovered if it has no neighbour in $\C$.
+
+\begin{lemma}\label{double}
+If an uncovered full vertex $x$ has exactly two low neighbours, both have deficit at least two.
+\end{lemma}
+\begin{proof}
+Suppose $Y_x=\{i,k\}\subseteq\Oc$ with $s_k=1$. Write $e_0=s_i$ and $D=\M(x)$, so $|D|=t_x=e_0$. For $z\in\Z$ equation \eqref{ff} gives
+\begin{equation}\label{cover2}
+ |N(z)\cap D|\ge\ind_{R_i}(z)+\ind_{R_k}(z).
+\end{equation}
+Thus $r_i+r_k\le\sum_{j\in D}|X_j|\le qe_0$. For $y\in X_i$ put $a=t_y-e_0$. This is nonnegative because $i$ has no private neighbour. For the same reason $t_w\ge1$ for $w\in X_k$. By \eqref{weighted},
+\begin{equation}\label{pairbounds}
+ r_i\ge q(e_0-1)+2+a,\qquad
+ r_k\ge e_0+1+\sum_{w\in X_k\setminus\{x\}}(t_w-1).
+\end{equation}
+Hence $e_0+a\le q-3$. As in Lemma~\ref{prop}, applying \eqref{twocovers} to $D,\M(y)$, with $d'=|D\setminus\M(y)|$, gives
+$1\le(d'-1)(d'+a+1-q)$ if $d'\ge1$. This is impossible. We conclude that
+\begin{equation}\label{allD}
+ D\subseteq\M(y)\qquad(y\in X_i).
+\end{equation}
+
+Choose $j\in D$ maximising $m_j=|R_k\cap X_j|$. As $e_0m_j\ge r_k\ge e_0+1$, we have $m_j\ge2$. Put $d=|X_k\setminus R_j|$. For $y$ in this difference, $j\notin\M(y)$, so the cover of $R_k$ by the neighbourhoods of $\M(y)$ meets $X_j$ in at most $t_y$ points. Also $x\in R_j$. Consequently
+\[
+ d(m_j-1)\le r_k-e_0-1\le e_0(m_j-1)-1 ,
+\]
+giving $d\le e_0-1$. Since $|X_j|\le q-\max(s_j-1,0)$, \eqref{cover2} and \eqref{pairbounds} also give
+\begin{equation}\label{dsmall}
+ d\le q-e_0-3-\max(s_j-1,0),\qquad
+ 2d+s_j\le q-3 .
+\end{equation}
+
+We now use four distinct points in $X_j$. Choose two in $R_k\cap X_j$. For either such $z$, equations \eqref{allD}, \eqref{cover2} and \eqref{ff} give, for every $y\in X_i$,
+\[
+ |N(y)\cap\M(z)|=|N(z)\cap\M(y)|\ge1+\ind_{R_i}(z).
+\]
+Even after removing $i$ from $\M(z)$ there is a centre adjacent to $y$. Each remaining centre meets $X_i$ at most once, whence $t_z\ge q-b_i$.
+There are also at least two points in $(R_i\setminus R_k)\cap X_j$. Indeed, each point of $R_i$ outside this last set is covered by some centre of $D\setminus\{j\}$ by \eqref{cover2}, and $r_i\ge q(e_0-1)+2$. For either of these two new points $z$, we have $k\notin\M(z)$. For $y\in X_k\cap R_j$, equation \eqref{ff} gives $|N(y)\cap\M(z)|\ge1$ using the centre $j$. Hence $t_z\ge q-\ell_k-d$.
+
+No full vertex misses a member of $\T$, so $j\notin\T$. Each of the four points has at most one neighbour in $\T$ by Lemma~\ref{pencil}. Their other low neighbours, apart from $j$, are disjoint across the four points. Counting their weights gives
+\begin{equation}\label{four}
+ 2(q-b_i)+2(q-\ell_k-d)-4s_j\le 2q-2-t-s_j .
+\end{equation}
+If $D\subseteq\Pp$, then \eqref{gx} gives
+$t\ge\ell_i+\ell_k+s_j+e_0-1=b_i+\ell_k+s_j$.
+Thus \eqref{four} implies $2q+2\le t+s_j+2d$, contrary to \eqref{dsmall} and $t\le c<q$. If $D$ contains a full vertex, then $g_x=0$ by Lemma~\ref{good}. Equation \eqref{gx} forces $\ell_i=\ell_k=0$ and $D\subseteq\Z$. Now $b_i=e_0-1$, $s_j=0$ and $d\le q-e_0-3$, again contradicting \eqref{four}.
+\end{proof}
+
+\section{Counting the uncovered vertices}
+
+Let $U_{\C}=\sum_{i\in\C}u_i$, $\alpha_0=\alpha-U_{\C}$ and $L_D=\sum_{i\in D}\ell_i$ for $D\subseteq\Pp$. Write $\F=\C\setminus\T$. For $z\in\Z$ put $D_z=\max(n_z-2,0)$, and let $\Z_0$ be the uncovered full vertices. Let $H$ count the members of $\Z_0$ with $n_z=2$. All others in $\Z_0$ have $n_z\ge3$.
+
+\begin{lemma}\label{heavy}
+We have $\alpha<c$, $\alpha_0<t$ and
+\[
+ H\le\alpha_0(h+1)+L_{\T}-t+\alpha .
+\]
+\end{lemma}
+\begin{proof}
+The number of private vertices is
+\begin{equation}\label{private}
+ \sum_{z\in\Z}(2-n_z+D_z)
+ =4+(q+3)\alpha+L_{\Pp}+\sum_{z\in\Z} D_z ,
+\end{equation}
+using $\sum_{z\in\Z}n_z=\sum_{i\in\Pp}(q-b_i)$ and $|\Z|=q^2-q+2+\alpha$. There are at most $cq$ private vertices. Hence $\alpha<c$ and $\alpha_0<t$ since $U_{\C}\ge c-t$.
+
+For $i\in\Oc$ write $f_i=|\M(i)\cap\T|$. Each $p_0\in\T$ misses $q+a_{p_0}-1$ vertices, all low, including the other $c-1$ members of $\C$. Therefore
+\[
+ \sum_{i\in\Oc}f_i=th+\sum_{p_0\in\T}a_{p_0}\le th+L_{\T}+\alpha ,
+\]
+since the $Y_{p_0}$ are disjoint. If $Y_x=\{i,k\}$ is counted by $H$, then for $p_0\in\T$, equation \eqref{fl} gives $B_{ip_0}+B_{kp_0}\ge1$ since $r_{p_0}=0$. Thus $f_i+f_k\ge t$. By Lemma~\ref{double} both endpoints are among at most $\alpha_0$ low vertices in $\Oc$ of deficit at least two. Each pair occurs at most once, so $tH\le\alpha_0(th+L_{\T}+\alpha)$. Now $0\le\alpha_0<t$ and $L_{\T}\ge t$. Dividing by $t$ and writing $L_{\T}=t+(L_{\T}-t)$ gives the stated bound.
+\end{proof}
+
+For $i\in\C$ let $E_i$ count the excess of the cover of $R_i$ at $x_i$, with multiplicity. Thus
+\[
+ E_i=\sum_{z\in\Z}\bigl(|N(z)\cap J_i|-\ind_{R_i}(z)\bigr)
+     =q u_i-\sum_{j\in J_i}b_j-r_i,\qquad E=\sum_{i\in\C} E_i .
+\]
+All summands are nonnegative. At any $z$ with a positive summand we have
+\begin{equation}\label{expensive}
+ t_z\ge q-b_i .
+\end{equation}
+Indeed $J_i\subseteq\M(y)$ for each $y\in X_i$ by Lemma~\ref{prop}. By \eqref{ff}, $N(y)$ therefore meets $\M(z)$ at least $1+\ind_{R_i}(z)$ times. Removing $i$ leaves a cover of $X_i$ by distinct centres other than $i$, each meeting $X_i$ at most once.
+
+\begin{lemma}\label{extra}
+The total excess satisfies
+\[
+ E\le 3U_{\C}+2\sum_{i\in\F}(b_i-1)+\alpha_0 .
+\]
+\end{lemma}
+\begin{proof}
+Only $i\in\F$ can have $E_i>0$. Fix such an $i$ and assume $E_i>3u_i+2(b_i-1)$. From \eqref{keep},
+\[
+ E_i\le q-b_i-2-\sum_{j\in J_i}b_j,\qquad
+ q\ge3u_i+3b_i+1+\sum_{j\in J_i}b_j .
+\]
+In particular $q-b_i>u_j$ for every $j\in J_i$.
+
+First take $j\in J_i\cap\C$. We have $X_i\subseteq R_j$ by Lemma~\ref{prop}. Since $|X_i|>u_j$, the cover of $R_j$ at $x_j$ must use the centre $i$. For $z\in X_j$, applying both sides of \eqref{keep} at $j$ gives
+\[
+ t_z\le q-2-\ell_j-\sum_{w\in J_j} b_w<q-b_i .
+\]
+Thus $X_j$ contains no point satisfying \eqref{expensive}.
+
+For $j\in J_i\setminus\C$, the quantity $t_z-u_j$ is nonnegative on $X_j$ and equals the sum of the weights of the other low neighbours of $z$. By uniqueness of a common neighbour,
+\[
+ \sum_{z\in X_j}(t_z-u_j)\le S-s_j=2q-3-u_j.
+\]
+As $u_i\ge1$ and $b_j\ge u_j$, we have $q\ge4+3b_i+u_j$. Hence
+\[
+ (3+u_j)(q-b_i-u_j)-(2q-3-u_j)\ge7+3u_j+2u_jb_i>0 .
+\]
+Thus at most $3+u_j$ points of $X_j$ satisfy \eqref{expensive}. Counting one incidence for each centre at each such point bounds $E_i$ by $3u_i+\sum_{j\in J_i\setminus\C}u_j$ in this case. The sets $J_i$ are disjoint, so summing the two alternatives proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $i\in\C$, rewrite \eqref{raw} using $n_z-1=1+D_z-\ind_{\{n_z=1\}}$. The number of private neighbours of $i$ equals
+\[
+ 2+\alpha-u_i+\sum_{j\in Y_i}(b_j-1)
+    +\sum_{z\in X_i}D_z+q u_i-r_i .
+\]
+Sum over $\C$ and compare with \eqref{private}. The $X_i$ are disjoint and their union is $\Z\setminus\Z_0$. Put $\NN=\bigcup_{i\in\C}Y_i$ and $\J=\bigcup_{i\in\C}J_i$. By Lemma~\ref{pencil}, $|\NN|=L_{\C}$ and $\NN,\J$ are disjoint. We obtain
+\begin{align*}
+ \sum_{z\in\Z_0}D_z
+ &=2c-4-(h+3)\alpha-U_{\C}-L_{\Pp}
+   +\sum_{j\in\NN}(b_j-1)+\sum_{j\in\J}b_j+E\\
+ &\le 2c-4-(h+2)\alpha-U_{\C}-L_{\C}+E ,
+\end{align*}
+because $\sum_{\Pp} b_j=\alpha+L_{\Pp}$. On the other hand,
+\[
+ \sum_{z\in\Z_0}D_z\ge|\Z_0|-H
+ =q(h-1)+2+\alpha+U_{\C}+L_{\C}-H .
+\]
+Together these bounds imply
+\[
+ q(h-1)+6+(h+3)\alpha+2\sum_{i\in\C}(b_i-1)\le E+H .
+\]
+Lemmas~\ref{heavy} and \ref{extra} give an upper bound for the right side of
+\[
+ 4U_{\C}+(h+3)\alpha_0+2\sum_{i\in\F}(b_i-1)+L_{\T}-t .
+\]
+The lower bound exceeds this by $q(h-1)+6+(h-1)U_{\C}+L_{\T}-t>0$. This contradicts $h\ge1$.
+
+We have proved $|\C|\ge q$. Choose any $q$ members of $\C$ and adjoin a new vertex adjacent exactly to them. Every new four-cycle would give two of these members an old common neighbour, contrary to Lemma~\ref{pencil}. The new graph has $qQ^2/2+1$ edges, contradicting \eqref{plane}. The upper bound follows. Deleting an absolute point from an orthogonal polarity graph removes exactly $q$ edges from $qQ^2/2$. The classical projective plane supplies such a graph at every prime power \cite{qly}.
+\end{proof}
+
+\section*{Acknowledgements and Use of Automated Tools}
+The author directed the investigation, verification, and presentation and takes full responsibility for all mathematical arguments, formal statements, and citations. Automated tools, including language models, were used to assist with proof search, exposition, and Lean~4 formalization. The accompanying verification record specifies the scope of the independent checks performed with unmodified stock Lean~4.33.1.
+
+\begin{thebibliography}{99}
+\bibitem{czz}
+Y.~Chen, X.~Zhang and Y.~Zhang, Star-quadrilateral Ramsey number and beyond,
+\emph{Advances in Mathematics (China)} \textbf{54} (2025), 292--314, Problem 7.1.
+\href{https://doi.org/10.11845/sxjz.2024006a}{doi:10.11845/sxjz.2024006a}.
+\bibitem{cz}
+Y.~Chen and Y.~Zhong, \href{https://github.com/ChenDuan01/ramsey-quadrilateral-books/blob/main/Ramsey-EN.pdf}{Exact Ramsey numbers for a quadrilateral versus a book with $q^2-q+1$ pages}, preprint, 24 December 2026.
+\bibitem{fknw}
+F.~A.~Firke, P.~M.~Kosek, E.~D.~Nash and J.~Williford,
+\href{https://doi.org/10.1016/j.jctb.2013.01.001}{Extremal graphs without 4-cycles},
+\emph{J. Combin. Theory Ser. B} \textbf{103} (2013), 327--336.
+See also \href{https://arxiv.org/abs/1201.4912}{arXiv:1201.4912}, question preceding Theorem 1.
+\bibitem{fur}
+Z.~F\"uredi, On the number of edges of quadrilateral-free graphs,
+\emph{J. Combin. Theory Ser. B} \textbf{68} (1996), 1--6.
+\bibitem{ham}
+C.~Hamilton, \href{https://doi.org/10.5281/zenodo.25657401}{Formal Ramsey theory across three families}, Part I, Zenodo, version 1.2.0 (2026).
+\bibitem{hhkk}
+W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\href{https://hexagonmath.org/abs/2611.00751v1}{Four-cycles one edge above the extremal threshold},
+Hexagon 2611.00751v1 (2026).
+\bibitem{qly}
+C.~Qiao, Z.~Lu and Q.~Ying,
+\href{https://github.com/Conrules/the-proof-of-the-erdos-conjecture-on-quadrilateral-free-graphs-of-projective-plane-order/tree/3ceca8bca13276d9f3284bd05bf27c73d6a524ed}{The proof of the Erd\H{o}s conjecture on quadrilateral-free graphs of projective-plane order},
+revised manuscript and Lean formalization (2026), Theorem 1.1.
+\bibitem{schubr}
+S.~Schubr, \href{https://doi.org/10.5281/zenodo.25644836}{The four exceptional orders in the quadrilateral-free edge bound and London's spanning-tree conjecture}, Zenodo, version 4 (2026).
+\bibitem{sun}
+Z.~Sun, \href{https://hexagonmath.org/abs/2611.00176v2}{Four-cycle supersaturation and polarity stability at $q^2+q$ vertices},
+Hexagon 2611.00176v2 (2026).
+\bibitem{yy}
+T.~Yang and X.~Yu, \href{https://arxiv.org/abs/2612.38189}{Improved upper bounds for $C_4$-free graphs},
+arXiv:2612.38189 (2026).
+\end{thebibliography}
+\end{document}
