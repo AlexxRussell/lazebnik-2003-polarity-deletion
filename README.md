@@ -1,6 +1,6 @@
 # Deleting an Absolute Point from an Orthogonal Polarity Graph (Lazebnik, 2003)
 
-**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0
+**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0 · Zenodo DOI: [10.5281/zenodo.25671463](https://doi.org/10.5281/zenodo.25671463)
 
 [Read the paper (PDF)](paper/deletion.pdf) · [LaTeX source](paper/deletion.tex) · [Inspect the Lean statements](lean/src/DeletionQuestion.lean) · [Lean reproduction guide](lean/README.md) · [Exact small checks](checks/README.md) · [Citation metadata](ZENODO_METADATA.json)
 
