@@ -1,1 +1,0 @@
-{"verdict": "UNSAT", "proof_checked": true, "seconds": 0.01, "proof": "q2_plus1.drat"}

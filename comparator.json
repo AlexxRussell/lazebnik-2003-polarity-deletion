@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Deletion.upper_bound",
+    "Deletion.prime_power_equality",
+    "Deletion.degree_q_deletion",
+    "Deletion.absolute_point_deletion"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

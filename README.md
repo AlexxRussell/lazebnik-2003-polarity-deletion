@@ -1,31 +1,38 @@
-# Deleting an Absolute Point from an Orthogonal Polarity Graph (Lazebnik, 2003)
+# Deleting an absolute point from an orthogonal polarity graph
 
-**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0 · Zenodo DOI: [10.5281/zenodo.25671463](https://doi.org/10.5281/zenodo.25671463)
+Alexander J. D. Russell · [ORCID](https://orcid.org/0009-0005-1759-4460)
 
-[Read the paper (PDF)](paper/deletion.pdf) · [LaTeX source](paper/deletion.tex) · [Inspect the Lean statements](lean/src/DeletionQuestion.lean) · [Lean reproduction guide](lean/README.md) · [Exact small checks](checks/README.md) · [Citation metadata](ZENODO_METADATA.json)
+For every integer $q\ge2$, the maximum number of edges in a simple graph on $q^2+q$ vertices without a four-cycle satisfies
 
-## Main Theorem
+$$\operatorname{ex}(q^2+q,C_4)\le \frac{q(q+1)^2}{2}-q.$$
 
-In 2003, Felix Lazebnik asked whether removing a vertex of degree $q$ (an absolute point) from an orthogonal polarity graph of order $q^2 + q + 1$ leaves an extremal four-cycle-free graph on $q^2 + q$ vertices. Firke, Kosek, Nash, and Williford (2013) proved the even-$q$ case and posed the general upper bound; Chen, Zhang, and Zhang (2025, Problem 7.1) recorded the odd-$q$ case as open.
+Deleting any absolute point from an orthogonal polarity graph of order $q^2+q+1$ attains this bound. In particular, equality holds at every prime power. [The paper](https://doi.org/10.5281/zenodo.25671463) treats Lazebnik's deletion question, recorded in [Problem 7.1 of Chen, Zhang and Zhang](https://doi.org/10.11845/sxjz.2024006a).
 
-We answer this affirmatively for **every integer $q \ge 2$** (both odd and even):
+## Four statements
 
-$$\operatorname{ex}(q^2 + q, C_4) \le \frac{1}{2} q(q + 1)^2 - q.$$
+The [Challenge](Challenge.lean) uses Mathlib's extremal number and induced graph. Four-cycles are forbidden as subgraphs, including copies with chords. The doubled counts avoid truncated subtraction or division.
 
-Equality holds whenever a projective plane of order $q$ admits an orthogonal polarity, in particular for every prime power $q$. Explicit constructions give $\operatorname{ex}(56, C_4) = 217$ and $\operatorname{ex}(90, C_4) = 441$.
+* **`Deletion.upper_bound`** gives the bound at every integer order parameter $q\ge2$.
+* **`Deletion.prime_power_equality`** proves sharpness for every prime power.
+* **`Deletion.degree_q_deletion`** applies to any four-cycle-free graph of order $q^2+q+1$ with $q(q+1)^2/2$ edges. Deleting any degree-$q$ vertex leaves an extremal graph.
+* **`Deletion.absolute_point_deletion`** starts with polar lines. The hypotheses describe their size, reciprocal incidence, unique intersection, the number of absolute points and the graph they define. The deleted point lies on its own polar line. The proof derives the graph properties from these assumptions.
 
-## Proof Idea
+## Proof and dependency
 
-Assume a counterexample exists with exactly one edge above the proposed bound. Signed degree-deficit counts first force every vertex to have degree at most $q + 1$. Marking each lower-degree vertex that is the unique lower-degree neighbor of some vertex of degree $q + 1$ yields a set of vertices with pairwise disjoint open neighborhoods. Comparing two covers of the missed-pair set proves that at least $q$ marked vertices must exist. Adjoining one new vertex adjacent to $q$ marked vertices preserves the $C_4$-free property while beating the projective-plane-order extremal bound by one edge, yielding a contradiction.
+Thin a hypothetical counterexample to one edge above the bound. The [degree argument](PolarDeletion/Cap.lean) and [two covers](PolarDeletion/Incidence.lean) lead to [an extension](PolarDeletion/Extension.lean) by one vertex joined to $q$ vertices with pairwise disjoint open neighbourhoods. The [graph construction](PolarDeletion/Graph.lean) preserves four-cycle exclusion. This contradicts the upper bound at order $q^2+q+1$. [Reduction](PolarDeletion/Reduction.lean) also uses the finite-field construction for sharpness. [PolarLines](PolarDeletion/PolarLines.lean) derives the degree and edge counts directly from incidence.
 
-## Formal Verification (Stock Lean 4.33.1)
+The full-order bound and construction come from [Chengshuo Qiao, Zhijun Lu and Qirui Ying, Theorem 1.1](https://github.com/Conrules/the-proof-of-the-erdos-conjecture-on-quadrilateral-free-graphs-of-projective-plane-order/tree/3ceca8bca13276d9f3284bd05bf27c73d6a524ed). The [Lake configuration](lakefile.lean) pins their Git repository at `3ceca8bca13276d9f3284bd05bf27c73d6a524ed`. The `portPlaneOrder` target reads the twelve original `ErdosC4` sources and writes module-compatible copies to `.lake/build/generated/ProjectiveOrder`. The target makes the imports public, exposes the two helpers used by the polar row, imports the ordered ring instances for integers and updates the names of four lemmas. The original checkout stays unchanged, and the generated modules compile from source. Only the Solution uses this dependency. Its proof supplies the bound without an extra axiom or a corresponding hypothesis in the Challenge.
 
-The full counting proof and finite-field realization are formally verified in unmodified stock Lean `4.33.1` across 29 project modules in `lean/src/` (together with the 12 pinned upstream modules for the projective-plane-order bound of Qiao, Lu, and Ying, rebuilt from source and checked without axioms beyond `propext`, `Classical.choice`, and `Quot.sound`). See [lean/README.md](lean/README.md) and [verification/RefereeIndependentCheck.lean](verification/RefereeIndependentCheck.lean).
+## Verification
 
-## Acknowledgements and Use of Automated Tools
+This branch uses Lean 4.37.1. The committed manifest pins Mathlib v4.37.1. With Elan and Git installed, start from a fresh checkout on Linux with bubblewrap available and run as an ordinary user.
 
-The author directed the investigation, verification, and presentation and takes full responsibility for all mathematical arguments, formal statements, and citations. Automated tools, including language models, were used to assist with proof search, exposition, and Lean 4 formalization. The accompanying verification record specifies the scope of the independent checks performed with unmodified stock Lean 4.33.1.
+```sh
+lake exe cache get
+lake build
+lake comparator --config comparator.json
+```
 
-## License
+[Challenge.lean](Challenge.lean) states the theorems independently. The four deliberate placeholders are confined to that file. [Solution.lean](Solution.lean) imports the [proof library](PolarDeletion.lean) and prints the axiom dependencies of each result. [Comparator](comparator.json) permits only `propext`, `Classical.choice` and `Quot.sound`. The [preflight workflow](.github/workflows/palomar.yml) runs the full Palomar mechanical check on pushes to this branch.
 
-Dual license: CC-BY-4.0 for the manuscript and explanatory prose; MIT (see [LICENSE-CODE.txt](LICENSE-CODE.txt)) for original Lean 4 formalization and verification code.
+The [v1.0.0 release](https://github.com/AlexxRussell/lazebnik-2003-polarity-deletion/tree/v1.0.0) preserves the paper and original Lean 4.33.1 sources. [formalization.yaml](formalization.yaml) records provenance, scope, automated assistance and review. The code in this branch uses the [MIT licence](LICENSE). The archived paper retains its original licence.

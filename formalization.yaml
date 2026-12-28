@@ -1,0 +1,181 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: Deleting an absolute point from an orthogonal polarity graph
+  description: >-
+    For every integer q at least two, a simple graph on q² + q vertices with no four-cycle
+    has at most q(q + 1)²/2 − q edges. Every prime power attains the bound. Deleting any absolute
+    point from an orthogonal polarity graph of order q² + q + 1 gives an extremal graph. More
+    generally, deletion works for every vertex of degree q in a four-cycle-free graph of that
+    order with q(q + 1)²/2 edges.
+  authors:
+    - Alexander J. D. Russell
+  responsible_maintainers:
+    - Alexander J. D. Russell
+  license: MIT
+
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05C35
+    - 05B25
+    - 05C50
+
+sources:
+  - title: Deleting an absolute point from an orthogonal polarity graph
+    authors:
+      - Alexander J. D. Russell
+    id: https://doi.org/10.5281/zenodo.25671463
+    location: Version 1.0.0, Section 1, main theorem and deletion argument
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+  - title: Extremal graphs without 4-cycles
+    authors:
+      - F. A. Firke
+      - P. M. Kosek
+      - E. D. Nash
+      - J. Williford
+    id: https://doi.org/10.1016/j.jctb.2013.01.001
+    location: Journal of Combinatorial Theory B 103 (2013), question before Theorem 1
+    type: paper
+    relationship: background
+    note: Source for Lazebnik's question and the even-order result.
+  - title: Star-quadrilateral Ramsey number and beyond
+    authors:
+      - Y. Chen
+      - X. Zhang
+      - Y. Zhang
+    id: https://doi.org/10.11845/sxjz.2024006a
+    location: Advances in Mathematics (China) 54 (2025), Problem 7.1
+    type: paper
+    relationship: background
+  - title: The Proof of the Erdős Conjecture on Quadrilateral-Free Graphs of Projective-Plane
+      Order
+    authors:
+      - Chengshuo Qiao
+      - Zhijun Lu
+      - Qirui Ying
+    id: https://github.com/Conrules/the-proof-of-the-erdos-conjecture-on-quadrilateral-free-graphs-of-projective-plane-order/blob/3ceca8bca13276d9f3284bd05bf27c73d6a524ed/paper.pdf
+    location: Revised manuscript, Theorem 1.1
+    type: paper
+    relationship: background
+    note: The proof uses the full-order upper bound and finite-field construction. Both are
+      checked from the pinned Lean dependency.
+
+related_formalizations:
+  - id: https://github.com/AlexxRussell/lazebnik-2003-polarity-deletion/tree/ecd20b36bafbab37ba2853d75c00a9ddd953bf7d/lean/src
+    relationship: builds-on
+    note: The 29 proof modules from the Lean 4.33.1 release are ported to Lean 4.37.1. The
+      incidence formulation uses the geometric verification in the release.
+  - id: https://github.com/Conrules/the-proof-of-the-erdos-conjecture-on-quadrilateral-free-graphs-of-projective-plane-order/tree/3ceca8bca13276d9f3284bd05bf27c73d6a524ed/lean/ErdosC4
+    relationship: adapts
+    note: Twelve modules supply the full-order bound and the finite-field construction. The
+      Lake target portPlaneOrder adapts the pinned sources for module mode at build time.
+
+status:
+  scope: >-
+    The all-integer bound, equality at prime powers and extremality after deletion in the
+    graph and incidence formulations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: Deletion.upper_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+    - declaration: Deletion.prime_power_equality
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+    - declaration: Deletion.degree_q_deletion
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+    - declaration: Deletion.absolute_point_deletion
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: Language models assisted with proof search, exposition and Lean formalization
+        in the original development.
+    - method: agent
+      models:
+        - Anthropic Fable
+      tool_setup: Automated review of the earlier mathematical argument.
+    - method: agent
+      models:
+        - OpenAI GPT-6
+      tool_setup: Lean 4.37.1 migration, comparison with the published statements and build
+        checks.
+  notes: >-
+    Alexander J. D. Russell directed the investigation and takes responsibility for the statements
+    and proofs. Automated tools assisted with proof search, drafting, review and Lean formalization.
+
+fidelity:
+  divergences: >-
+    A four-cycle may have chords. The incidence model labels a polar line by each point and
+    requires exactly q + 1 self-incidences. No existence of such a plane at arbitrary non-prime-power
+    orders is asserted. The doubled equalities and inequalities avoid rounding and truncated
+    subtraction.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The original argument underwent automated review. The port was checked against the earlier
+    Lean statements. Kernel checks apply to the formal declarations. No independent human
+    peer review or priority determination is claimed.
+
+alignment:
+  namespace: Deletion
+  statements:
+    - source: Section 1, main theorem, upper bound
+      lean: Deletion.upper_bound
+      module: Solution
+      status: proved
+      note: The doubled inequality is stated for all q at least two.
+    - source: Section 1, main theorem, sharpness
+      lean: Deletion.prime_power_equality
+      module: Solution
+      status: proved
+      note: For every prime power the doubled bound is an equality.
+    - source: Section 1, deletion argument
+      lean: Deletion.degree_q_deletion
+      module: Solution
+      status: proved
+      note: Every degree-q vertex works under the full-order edge count and four-cycle exclusion.
+    - source: Section 1, main theorem, absolute points
+      lean: Deletion.absolute_point_deletion
+      module: Solution
+      status: proved
+      note: The polar-line axioms imply the graph properties. Only incidence and self-incidence
+        of the deleted point are required.
